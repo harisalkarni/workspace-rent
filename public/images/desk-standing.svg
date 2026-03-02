@@ -1,0 +1,38 @@
+<svg width="600" height="400" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gradTop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#d4d4d8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e4e4e7;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="gradEdge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#a1a1aa;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#71717a;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- shadow -->
+  <ellipse cx="300" cy="380" rx="220" ry="15" fill="#000000" opacity="0.08"/>
+  
+  <!-- desk back beam -->
+  <rect x="110" y="280" width="380" height="20" rx="3" fill="#1e293b"/>
+
+  <!-- desk legs -->
+  <rect x="120" y="120" width="24" height="260" rx="4" fill="#334155"/>
+  <rect x="456" y="120" width="24" height="260" rx="4" fill="#334155"/>
+  
+  <!-- desk feet -->
+  <rect x="70" y="365" width="124" height="16" rx="6" fill="#1e293b"/>
+  <rect x="406" y="365" width="124" height="16" rx="6" fill="#1e293b"/>
+  
+  <!-- desktop surface (perspective top) -->
+  <path d="M100 40 L500 40 L560 120 L40 120 Z" fill="url(#gradTop)"/>
+  
+  <!-- desktop edge -->
+  <path d="M40 120 L560 120 L555 135 L45 135 Z" fill="url(#gradEdge)"/>
+  
+  <!-- control panel -->
+  <rect x="460" y="135" width="50" height="15" rx="3" fill="#0f172a"/>
+  <circle cx="470" cy="142" r="3" fill="#64748b"/>
+  <circle cx="482" cy="142" r="3" fill="#64748b"/>
+  <circle cx="494" cy="142" r="3" fill="#64748b"/>
+</svg>
