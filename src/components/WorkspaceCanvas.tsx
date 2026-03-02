@@ -171,10 +171,10 @@ export function WorkspaceCanvas() {
           className="absolute bottom-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none"
         >
           <div className="flex items-center gap-1.5 bg-white/55 backdrop-blur-lg px-3 py-1.5 rounded-full border border-white/70 shadow-sm">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" className="text-stone-400">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" className="text-white">
               <path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20" />
             </svg>
-            <span className="text-[10px] font-semibold text-stone-400 tracking-widest uppercase">Drag to arrange</span>
+            <span className="text-[10px] font-semibold text-white tracking-widest uppercase">Drag to arrange</span>
           </div>
         </motion.div>
       )}

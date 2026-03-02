@@ -46,8 +46,11 @@ function CartButton({ total, count, onClick }: { total: number; count: number; o
 
 // ── Full checkout modal ───────────────────────────────────────────────────────
 function CheckoutModal({ onClose }: { onClose: () => void }) {
-  const { desk, chair, accessories, totalPrice, clearWorkspace } = useWorkspaceStore();
-  const total = totalPrice();
+  const desk = useWorkspaceStore(s => s.desk);
+  const chair = useWorkspaceStore(s => s.chair);
+  const accessories = useWorkspaceStore(s => s.accessories);
+  const clearWorkspace = useWorkspaceStore(s => s.clearWorkspace);
+  const total = (desk?.price ?? 0) + (chair?.price ?? 0) + accessories.reduce((sum, a) => sum + a.price, 0);
   const [submitted, setSubmitted] = useState(false);
 
   const allItems = [
@@ -229,8 +232,10 @@ function CheckoutModal({ onClose }: { onClose: () => void }) {
 // ── Main export ───────────────────────────────────────────────────────────────
 export function SummaryPanel() {
   const [open, setOpen] = useState(false);
-  const { desk, chair, accessories, totalPrice } = useWorkspaceStore();
-  const total = totalPrice();
+  const desk = useWorkspaceStore(s => s.desk);
+  const chair = useWorkspaceStore(s => s.chair);
+  const accessories = useWorkspaceStore(s => s.accessories);
+  const total = (desk?.price ?? 0) + (chair?.price ?? 0) + accessories.reduce((sum, a) => sum + a.price, 0);
   const count = (desk ? 1 : 0) + (chair ? 1 : 0) + accessories.length;
 
   if (count === 0) return null;

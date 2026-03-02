@@ -106,7 +106,7 @@ export default function Home() {
                 <span className="w-1.5 h-1.5 rounded-full bg-stone-200" />
                 <span className="w-1.5 h-1.5 rounded-full bg-stone-200" />
               </div>
-              <span className="text-[10px] font-semibold text-stone-500 uppercase tracking-wider">Live preview</span>
+              <span className="text-[10px] font-semibold text-white uppercase tracking-wider">Live preview</span>
             </div>
           </div>
         </div>
