@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Workspace Rent
+
+An interactive workspace configurator for digital nomads in Bali. Pick a desk, chair, and accessories — see your setup come to life in real time, then rent it.
+
+---
+
+## Approach
+
+The core idea was to make furniture selection feel tactile and spatial rather than just a list. Users build their workspace on a live canvas where each item animates in and can be freely dragged to arrange — giving a sense of ownership before committing to a rental.
+
+State is kept intentionally flat in a single Zustand store (one desk, one chair, a list of accessories), which made the canvas, selector, and checkout panel easy to keep in sync without prop drilling or context complexity.
+
+Framer Motion drives all transitions — spring physics for items entering/exiting the canvas, and `AnimatePresence` to cleanly handle swapping between desk/chair variants. The `unoptimized` prop on Next.js `<Image>` components was necessary to preserve PNG alpha channels, since Next.js's default WebP conversion strips transparency.
+
+---
+
+## Tech Choices
+
+| Tool | Reason |
+|---|---|
+| **Next.js 15 + React 19** | App Router, React Compiler for automatic memoization |
+| **Zustand v5** | Minimal, boilerplate-free global state for the workspace selections |
+| **Framer Motion v12** | Declarative drag, spring animations, and `AnimatePresence` for mount/unmount transitions |
+| **Tailwind CSS v4** | Utility-first styling with zero runtime overhead |
+| **TypeScript** | Type-safe product data and component props throughout |
+
+---
+
+## What I'd Improve With More Time
+
+- **Persistence** — save the user's workspace to `localStorage` so it survives a page refresh
+- **Snap-to-grid dragging** — accessories currently free-float; snapping them to predefined desk zones would feel more intentional
+- **Mobile layout** — the current design is desktop-first; a stacked mobile view with a drawer for the selector would be needed for production
+- **Real checkout flow** — connect to a backend (dates, delivery address, payment) instead of the mock success screen
+- **More furniture variety** — the catalog is minimal; a filter/search system would become necessary at scale
+- **Accessibility** — keyboard navigation for the canvas items and proper ARIA labels for the drag interactions
+
+---
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open [http://localhost:3003](http://localhost:3003) to view the app.
