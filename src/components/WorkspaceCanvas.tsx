@@ -8,22 +8,66 @@ import { useRef, useState, useEffect } from 'react';
 // ── Snap zones — desk ─────────────────────────────────────────────────────────
 const DESK_ZONES = [
   { id: 'dz-center', left: 50, bottom: 21 },
-  { id: 'dz-left',   left: 36, bottom: 21 },
-  { id: 'dz-right',  left: 64, bottom: 21 },
-  { id: 'dz-back',   left: 50, bottom: 30 },
+  { id: 'dz-left', left: 36, bottom: 21 },
+  { id: 'dz-right', left: 64, bottom: 21 },
+  { id: 'dz-back', left: 50, bottom: 30 },
 ];
 const DESK_THRESHOLD = 160;
 
+// ── Background options ────────────────────────────────────────────────────────
+const BG_OPTIONS = [
+  { id: 'bg1', src: '/images/bg-image.png' },
+  { id: 'bg2', src: '/images/bg-image4.png' },
+  { id: 'bg2', src: '/images/bg-image5.png' },
+];
+
 // ── Room background ───────────────────────────────────────────────────────────
-function RoomScene() {
+function RoomScene({ src }: { src: string }) {
   return (
-    <Image
-      src="/images/bg-image.png"
-      alt="Room background"
-      fill
-      className="object-cover pointer-events-none"
-      priority
-    />
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={src}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.4 }}
+        className="absolute inset-0"
+      >
+        <Image
+          src={src}
+          alt="Room background"
+          fill
+          className="object-cover pointer-events-none"
+          priority
+        />
+      </motion.div>
+    </AnimatePresence>
+  );
+}
+
+// ── Background switcher ───────────────────────────────────────────────────────
+function BgSwitcher({ current, onChange }: { current: string; onChange: (src: string) => void }) {
+  return (
+    <div className="absolute top-[7%] left-3 z-50 flex gap-1.5">
+      {BG_OPTIONS.map((bg) => {
+        const isActive = current === bg.src;
+        return (
+          <motion.button
+            key={bg.id}
+            onClick={() => onChange(bg.src)}
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.95 }}
+            className="relative w-10 h-7 rounded-lg overflow-hidden border-2 transition-colors duration-200 cursor-pointer shadow-md"
+            style={{ borderColor: isActive ? 'rgba(251,191,36,0.9)' : 'rgba(255,255,255,0.25)' }}
+          >
+            <Image src={bg.src} alt={`Room ${bg.id}`} fill className="object-cover" unoptimized />
+            {isActive && (
+              <div className="absolute inset-0 bg-amber-400/20" />
+            )}
+          </motion.button>
+        );
+      })}
+    </div>
   );
 }
 
@@ -57,11 +101,11 @@ function EmptyState() {
 // ── Default positions — left-edge based, no CSS transform ─────────────────────
 function getAccessoryStyle(acc: WorkspaceItem): React.CSSProperties {
   if (acc.id === 'acc-1') return { bottom: '39%', left: 'calc(50% - 115px)', width: 230, height: 195 };
-  if (acc.id === 'acc-2') return { bottom: '38%', left: 'calc(27% - 88px)',  width: 175, height: 155 };
-  if (acc.id === 'acc-3') return { bottom: '34%', left: 'calc(83% - 90px)',  width: 90,  height: 150 };
-  if (acc.id === 'acc-4') return { bottom: '28%', left: '10%',               width: 80,  height: 120 };
-  if (acc.id === 'acc-5') return { bottom: '31%', left: 'calc(50% - 78px)',  width: 155, height: 75  };
-  if (acc.defaultSlot === 'left')  return { bottom: '39%', left: 'calc(28% - 78px)', width: 155, height: 135 };
+  if (acc.id === 'acc-2') return { bottom: '38%', left: 'calc(27% - 88px)', width: 175, height: 155 };
+  if (acc.id === 'acc-3') return { bottom: '34%', left: 'calc(83% - 90px)', width: 90, height: 150 };
+  if (acc.id === 'acc-4') return { bottom: '28%', left: '10%', width: 80, height: 120 };
+  if (acc.id === 'acc-5') return { bottom: '31%', left: 'calc(50% - 78px)', width: 155, height: 75 };
+  if (acc.defaultSlot === 'left') return { bottom: '39%', left: 'calc(28% - 78px)', width: 155, height: 135 };
   if (acc.defaultSlot === 'right') return { bottom: '36%', left: 'calc(80% - 65px)', width: 130, height: 135 };
   return { bottom: '40%', left: 'calc(50% - 95px)', width: 190, height: 165 };
 }
@@ -79,21 +123,21 @@ function snapToNearest(
   const el = elRef.current?.getBoundingClientRect();
   if (!canvas || !el) return;
 
-  const cx = el.left + el.width  / 2;
-  const cy = el.top  + el.height / 2;
+  const cx = el.left + el.width / 2;
+  const cy = el.top + el.height / 2;
 
   let nearest: (typeof zones)[0] | null = null;
   let minDist = threshold;
 
   for (const zone of zones) {
-    const zx = canvas.left   + (zone.left   / 100) * canvas.width;
+    const zx = canvas.left + (zone.left / 100) * canvas.width;
     const zy = canvas.bottom - (zone.bottom / 100) * canvas.height;
     const dist = Math.sqrt((cx - zx) ** 2 + (cy - zy) ** 2);
     if (dist < minDist) { minDist = dist; nearest = zone; }
   }
 
   if (nearest) {
-    const zx = canvas.left   + (nearest.left   / 100) * canvas.width;
+    const zx = canvas.left + (nearest.left / 100) * canvas.width;
     const zy = canvas.bottom - (nearest.bottom / 100) * canvas.height;
     animate(x, x.get() + (zx - cx), { type: 'spring', stiffness: 500, damping: 36 });
     animate(y, y.get() + (zy - cy), { type: 'spring', stiffness: 500, damping: 36 });
@@ -147,7 +191,7 @@ function DeskItem({
   // Entrance: animate y from 36 → 0 on mount, same feel as before
   useEffect(() => {
     animate(y, 0, { type: 'spring', stiffness: 240, damping: 26 });
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleDragEnd = (_e: MouseEvent | TouchEvent | PointerEvent, _info: PanInfo) => {
@@ -208,6 +252,7 @@ export function WorkspaceCanvas() {
   const { desk, chair, accessories } = useWorkspaceStore();
   const hasContent = !!(desk || chair || accessories.length > 0);
   const [isDraggingDesk, setIsDraggingDesk] = useState(false);
+  const [bgImage, setBgImage] = useState(BG_OPTIONS[0].src);
   const canvasRef = useRef<HTMLDivElement>(null);
 
   return (
@@ -216,10 +261,13 @@ export function WorkspaceCanvas() {
       className="relative w-full h-full overflow-hidden rounded-[2rem] shadow-[0_24px_80px_rgba(0,0,0,0.14)]"
       style={{ minHeight: 460 }}
     >
-      <RoomScene />
+      <RoomScene src={bgImage} />
 
       {/* Dark overlay */}
       <div className="absolute inset-0 bg-black/30 pointer-events-none z-[1]" />
+
+      {/* Background switcher */}
+      <BgSwitcher current={bgImage} onChange={setBgImage} />
 
       <AnimatePresence>{!hasContent && <EmptyState />}</AnimatePresence>
 

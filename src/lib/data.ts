@@ -2,6 +2,16 @@ import { WorkspaceItem } from '../types';
 
 export const DESKS: WorkspaceItem[] = [
   {
+    id: 'desk-3',
+    name: 'Gaming Desk',
+    category: 'DESK',
+    price: 30,
+    imageUrl: '/images/test.png',
+    description: 'Solid oak surface with warm, natural finish. Timeless & sturdy.',
+    tag: 'Best Value',
+    color: '#d4b896',
+  },
+  {
     id: 'desk-1',
     name: 'Nomad Standing Desk',
     category: 'DESK',
@@ -21,6 +31,7 @@ export const DESKS: WorkspaceItem[] = [
     tag: 'Best Value',
     color: '#d4b896',
   },
+  
 ];
 
 export const CHAIRS: WorkspaceItem[] = [
