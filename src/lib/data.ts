@@ -48,6 +48,17 @@ export const CHAIRS: WorkspaceItem[] = [
 
 export const ACCESSORIES: WorkspaceItem[] = [
   {
+    id: 'acc-6',
+    name: '40" 4K Monitor',
+    category: 'ACCESSORY',
+    price: 40,
+    imageUrl: '/images/monitor.png',
+    defaultSlot: 'center',
+    description: 'Ultra-sharp 4K. Perfect for design and dev.',
+    tag: 'Top Rated',
+    color: '#1a1a1a',
+  },
+  {
     id: 'acc-1',
     name: '27" 4K Monitor',
     category: 'ACCESSORY',
